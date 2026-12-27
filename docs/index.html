@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#091426"><title>One Million Fireworks · London</title>
+  <script type="module" crossorigin src="./assets/index-B3qEwZxK.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Ddpt8b7f.css">
+</head>
+<body>
+  <audio id="soundtrack" loop preload="none"></audio>
+  <header><div class="brand"><b aria-hidden="true">✴</b><h1>One Million Fireworks</h1></div><div id="new-year-clock" hidden>
+    <small id="local-year-label" data-i18n>New Year · local time</small><strong dir="ltr" role="timer" aria-labelledby="local-year-label" id="new-year-time"></strong>
+    <small id="city-year-label"></small><strong dir="ltr" role="timer" aria-labelledby="city-year-label" id="city-year-time"></strong></div>
+    <div class="hud-actions"><button id="highscores" aria-haspopup="dialog" aria-controls="scores"><span aria-hidden="true">★</span><span data-i18n>Highscores</span></button><button id="settings" aria-haspopup="dialog" aria-controls="options"><span aria-hidden="true">⚙</span><span data-i18n>Settings</span></button></div></header>
+  <main>
+    <section class="field" aria-label="London launch field">
+      <div class="stats">
+        <div><small data-i18n>FIREWORKS LAUNCHED</small><strong id="count"></strong> <span id="target"></span></div>
+        <div><small data-i18n>SHOW FUNDS</small><strong class="gold" id="money"></strong></div>
+        <div><small data-i18n>PRODUCTION</small><strong id="rate">0</strong> <span>/s</span></div>
+        <progress id="progress" aria-label="Progress toward one million fireworks"></progress>
+      </div>
+      <button class="sky" aria-label="Launch fireworks over London">
+        <canvas aria-hidden="true"></canvas>
+        <span class="location"><small id="site"></small><em id="city"></em></span>
+        <span class="hint" id="hint" data-i18n>Click the sky to launch your first rocket</span>
+        <span id="toast" hidden role="status"></span>
+        <span id="countdown" hidden aria-live="polite"></span>
+      </button>
+      <div class="show-tools" hidden><label id="special-tools" hidden><span data-i18n>Signature shell</span> <select id="special"></select></label><button id="fire-special" hidden>Launch special</button><button id="finale" hidden data-i18n>Start Grand Finale</button></div>
+      <footer><span><b class="dot"></b> <span id="phase"></span></span><span id="loadout"></span></footer>
+    </section>
+    <aside>
+      <details id="console" open>
+        <summary><small data-i18n>OPERATOR CONSOLE</small><h2 data-i18n>Upgrade bench</h2><span id="bench-ready" hidden></span></summary>
+        <p id="bench-empty" data-i18n>Launch fireworks to discover upgrades.</p>
+        <label id="shell-control" hidden><span data-i18n>Launch style</span> <select id="shell-style"></select></label>
+        <div id="cards"></div>
+      </details>
+      <p class="note" role="status">London is looking up. Make it count.</p>
+    </aside>
+  </main>
+  <dialog id="picker" aria-labelledby="picker-heading"><div class="tour-heading"><div><small data-i18n>World tour</small><h2 id="picker-heading" data-i18n>Change city</h2></div>
+    <button class="language-trigger" aria-haspopup="dialog" aria-controls="languages"></button></div>
+    <div id="city-choices" role="group" aria-labelledby="picker-heading"></div>
+    <label id="travel-music" class="music-menu" hidden><span data-i18n>Soundtrack</span><span class="music-control"><select id="travel-track"></select></span></label>
+    <div class="tour-ticket"><div><strong id="token-balance"></strong><progress id="token-meter" aria-labelledby="next-token"></progress><small id="next-token"></small></div><button id="start-city"></button></div>
+  </dialog>
+  <dialog id="options" aria-labelledby="options-title"><h2 id="options-title" data-i18n>Settings</h2>
+    <div class="settings-actions"><button id="switch-city" data-i18n>Change city</button>
+    <button class="language-trigger" aria-haspopup="dialog" aria-controls="languages"></button></div>
+    <fieldset><legend data-i18n>Display</legend><label><input type="checkbox" id="show-new-year"> <span data-i18n>Show real New Year countdown</span></label></fieldset>
+    <fieldset><legend data-i18n>Sound desk</legend>
+      <label class="music-menu"><span data-i18n>Soundtrack</span><span class="music-control"><select id="track-select"></select></span></label>
+      <p class="playing"><small data-i18n>Now playing</small> <strong id="now-playing"></strong></p>
+      <div class="mix-grid"><label for="music" data-i18n>Music</label><input id="music" type="range" min="0" max="100"><label><input id="muteMusic" type="checkbox"> <span data-i18n>Mute music</span></label>
+      <label for="effects" data-i18n>Effects</label><input id="effects" type="range" min="0" max="100"><label><input id="muteEffects" type="checkbox"> <span data-i18n>Mute effects</span></label></div>
+    </fieldset><form method="dialog"><button data-i18n>Back to show</button></form>
+  </dialog>
+  <dialog id="scores" aria-labelledby="scores-title"><small data-i18n>World tour</small><h2 id="scores-title" data-i18n>Highscores</h2>
+    <ol id="records"></ol><form method="dialog"><button data-i18n>Back to show</button></form>
+  </dialog>
+  <dialog id="languages" aria-labelledby="languages-title"><div class="tour-heading"><h2 id="languages-title" data-i18n>Language</h2>
+    <form method="dialog"><button class="dismiss"><span aria-hidden="true">×</span><span class="sr-only" data-i18n>Close</span></button></form></div>
+    <div id="language-options" role="group" aria-labelledby="languages-title"></div>
+  </dialog>
+  <dialog id="victory" aria-labelledby="winner"><small data-i18n>MIDNIGHT DISPATCH</small><h2 id="winner"></h2><p id="total-result"></p><p id="result"></p><div id="destinations"></div></dialog>
+  <p id="storage-warning" role="alert" hidden></p>
+</body>
+</html>

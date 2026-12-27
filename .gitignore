@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log
+.DS_Store
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.npmrc

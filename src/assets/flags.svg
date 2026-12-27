@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 192">
+  <defs><path id="star" d="m0-1 .224.69h.727l-.588.427.225.692L0 .382l-.588.427.225-.692-.588-.427h.727Z"/></defs>
+  <svg width="36" height="24" viewBox="0 0 36 24"><path fill="#17366b" d="M0 0h36v24H0z"/><path d="m0 0 36 24m0-24L0 24" stroke="white" stroke-width="5"/><path d="m0 0 36 24m0-24L0 24" stroke="#ce2442" stroke-width="1.8"/><path d="M18 0v24M0 12h36" stroke="white" stroke-width="8"/><path d="M18 0v24M0 12h36" stroke="#ce2442" stroke-width="4.5"/></svg>
+  <g transform="translate(0 24)"><path fill="#c82343" d="M0 0h36v24H0z"/><path stroke="white" stroke-width="4" d="M13 0v24M0 12h36"/></g>
+  <g transform="translate(0 48)"><path fill="white" d="M0 0h36v24H0z"/><path fill="#203c82" d="M0 0h12v24H0z"/><path fill="#ee384c" d="M24 0h12v24H24z"/></g>
+  <g transform="translate(0 72)"><path fill="#12804b" d="M0 0h36v24H0z"/><path fill="#ffda46" d="m2 12 16-10 16 10-16 10z"/><circle cx="18" cy="12" r="6.4" fill="#193579"/><path d="M12 10q6-1 12 5" fill="none" stroke="white" stroke-width="1.4"/></g>
+  <g transform="translate(0 96)"><path fill="white" d="M0 0h36v24H0z"/><path fill="#168852" d="M0 0h12v24H0z"/><path fill="#ce3344" d="M24 0h12v24H24z"/></g>
+  <g transform="translate(0 120)"><path fill="#d82c33" d="M0 0h36v24H0z"/><g fill="#ffda56"><use href="#star" transform="translate(6 6) scale(3.5)"/><use href="#star" transform="translate(11 2.4)"/><use href="#star" transform="translate(13 5)"/><use href="#star" transform="translate(13 8)"/><use href="#star" transform="translate(11 10)"/></g></g>
+  <g transform="translate(0 144)"><path fill="white" d="M0 0h36v24H0z"/><circle cx="18" cy="12" r="7" fill="#bd2044"/></g>
+  <g transform="translate(0 168)"><path fill="white" d="M0 0h36v24H0z"/><path fill="#18734e" d="M0 0h36v8H0z"/><path fill="#171c22" d="M0 16h36v8H0z"/><path fill="#d82d3f" d="M0 0h9v24H0z"/></g>
+</svg>
