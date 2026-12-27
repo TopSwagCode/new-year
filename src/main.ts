@@ -1,4 +1,5 @@
 import './style.css'
+import './bench.css'
 import { Campaign, saveKey } from './campaign.ts'
 import { Soundtrack, type TrackChoice } from './audio.ts'
 import { goal, offlineCap, upgrades } from './game.ts'

@@ -4,6 +4,8 @@ Spend your first city token on London, Copenhagen, Paris, Rio de Janeiro, Rome, 
 
 ## Play
 
+On phones, tap **Upgrade bench** to open or close the bottom drawer. Discovered upgrades are grouped by category; select **Affordable only** to see purchases you can make now. See [ten future feature ideas](./FEATURE-IDEAS.md) for possible additions.
+
 Requires Node.js 22.18+ and npm. Run `npm ci` and `npm run dev`, then open the printed URL. `npm run build` produces a static site in `dist/`.
 
 For GitHub Pages, run `npm run build:pages` and commit the generated `docs/` directory along with the source. Set the Pages publishing source to **Deploy from a branch → master → /docs**.

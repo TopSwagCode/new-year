@@ -1,0 +1,36 @@
+.bench-group {display:grid;gap:5px;min-width:0}
+.bench-group h3 {margin:6px 2px 1px;color:#bfcddd;font:700 12px/1.4 system-ui;letter-spacing:.04em}
+.card {grid-template-columns:34px minmax(0,1fr) auto;align-items:center;column-gap:8px}
+.card .emblem {align-self:center;width:34px;height:34px;box-sizing:border-box}
+.emblem svg {display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.card-body {min-width:0;overflow-wrap:anywhere}
+.card-foot {grid-column:auto;flex-direction:column;align-items:flex-end;gap:4px;border:0;padding:0;max-width:9ch}
+.price {text-align:end;overflow-wrap:anywhere}
+#ready-filter {display:flex;gap:8px;align-items:center;min-height:36px;padding-inline:12px;font-size:13px;cursor:pointer}
+#ready-filter input {accent-color:var(--gold)}
+#cards {overscroll-behavior:contain}
+@media(max-width:700px) {
+  aside {bottom:max(6px,env(safe-area-inset-bottom));border-radius:14px 14px 8px 8px}
+  .bench-scroll {max-height:calc(56dvh - 52px);overflow-y:auto;overscroll-behavior:contain}
+  #console summary {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:46px;padding:6px 32px 6px 12px;flex:none}
+  #console summary::after {top:50%;transform:translateY(-50%)}
+  #console summary h2 {margin:0}
+  #console summary small {letter-spacing:.04em}
+  #cards {max-height:none;overflow:visible}
+  #ready-filter, #shell-control select, .hud-actions button, .show-tools button {min-height:44px}
+  #shell-control {padding-block:2px}
+  #shell-control select {max-width:62%}
+  .hud-actions button {padding-inline:7px}
+  .stats {top:56px;max-width:calc(100% - 2 * var(--gap));gap:6px}
+  .stats>div {min-width:0;overflow-wrap:anywhere}
+  .stats strong {font-size:clamp(14px,4vw,20px)}
+  .field:has(~ aside details[open]) .show-tools {top:auto;bottom:calc(56dvh + 12px)}
+  footer {bottom:54px}
+  dialog {max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
+}
+@media(max-width:400px) {
+  .hud-actions button>span:first-child {display:inline}
+  .hud-actions button>span:last-child {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .hud-actions button {min-width:44px}
+  #shell-control {font-size:12px}
+}

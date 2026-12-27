@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { chromium } from 'playwright'
+import { createServer } from 'vite'
+import { Campaign, saveKey } from '../../src/campaign.ts'
+
+test('phone bench groups discoveries, filters purchases and centers upgrade artwork', async t => {
+  const server = await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'})
+  await server.listen(); t.after(()=>server.close())
+  const browser = await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({viewport:{width:320,height:568},hasTouch:true,locale:'en-GB'})
+  const campaign=new Campaign()
+  campaign.start('london')
+  Object.assign(campaign.game,{launched:4500,exploded:4500,money:4500,earned:4500})
+  // Discover with a full purse, then leave just enough money for early purchases.
+  campaign.game.tick(.1)
+  campaign.game.money=56
+  await page.addInitScript(([key,raw])=>localStorage.setItem(key,raw),[saveKey,campaign.encode(Date.now())])
+  await page.goto(server.resolvedUrls.local[0])
+  await page.getByRole('button',{name:'Resume show'}).click()
+  await page.locator('#console summary').tap()
+  assert.equal(await page.locator('.bench-group:visible').count(),3)
+  const filter=page.getByLabel('Affordable only')
+  assert.ok(await page.locator('.card:disabled:visible').count()>0)
+  await filter.check()
+  assert.equal(await page.locator('.card:disabled:visible').count(),0)
+  await page.getByRole('button',{name:/Click Power/}).tap()
+  await filter.uncheck()
+  for (const width of [320,375,430]) {
+    await page.setViewportSize({width,height:568})
+    const geometry=await page.evaluate(()=>{
+      const panel=document.querySelector('.bench-scroll'), aside=document.querySelector('aside').getBoundingClientRect()
+      const centers=[...document.querySelectorAll('.card:not([hidden]) .emblem')].map(el=>{
+        const a=el.getBoundingClientRect(), b=el.firstElementChild.getBoundingClientRect()
+        return Math.max(Math.abs((a.left+a.right-b.left-b.right)/2),Math.abs((a.top+a.bottom-b.top-b.bottom)/2))
+      })
+      return {centers,width:panel.scrollWidth-panel.clientWidth,panelBottom:panel.getBoundingClientRect().bottom,drawerBottom:aside.bottom}
+    })
+    assert.ok(geometry.centers.every(delta=>delta<1))
+    assert.ok(geometry.width<=1)
+    assert.ok(geometry.panelBottom<=geometry.drawerBottom+1,`${width}: ${JSON.stringify(geometry)}`)
+  }
+})
