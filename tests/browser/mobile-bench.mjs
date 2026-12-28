@@ -27,8 +27,8 @@ test('phone bench groups discoveries, filters purchases and centers upgrade artw
   assert.equal(await page.locator('.card:disabled:visible').count(),0)
   await page.getByRole('button',{name:/Click Power/}).tap()
   await filter.uncheck()
-  for (const width of [320,375,430]) {
-    await page.setViewportSize({width,height:568})
+  for (const [width,height] of [[320,568],[375,568],[430,568],[844,390],[915,412]]) {
+    await page.setViewportSize({width,height})
     const geometry=await page.evaluate(()=>{
       const panel=document.querySelector('#console'), aside=document.querySelector('aside').getBoundingClientRect()
       const centers=[...document.querySelectorAll('.card:not([hidden]) .emblem')].map(el=>{
@@ -40,9 +40,14 @@ test('phone bench groups discoveries, filters purchases and centers upgrade artw
     assert.ok(geometry.centers.every(delta=>delta<1))
     assert.ok(geometry.width<=1)
     assert.ok(geometry.margins.every(m=>m>=6 && m<=10),`${width}: ${JSON.stringify(geometry)}`)
+    if (width>700) {
+      const group=page.locator('.bench-group:visible').first()
+      const [a,b]=await group.locator('.card:visible').evaluateAll(els=>els.slice(0,2).map(el=>el.getBoundingClientRect().toJSON()))
+      assert.ok(a.y===b.y && b.x>=a.right,'landscape upgrade cards should share a row')
+    }
   }
   await page.locator('#console').evaluate(el=>{el.scrollTop=el.scrollHeight})
-  await page.locator('#console summary').tap()
+  await page.locator('.bench-return').tap()
   assert.equal(await page.locator('.sky').isVisible(),true)
   for (const width of [900,1440,1920]) {
     await page.setViewportSize({width,height:800})

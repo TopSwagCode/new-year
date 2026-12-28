@@ -12,9 +12,13 @@ aside:has(#console[open]) {position:fixed;display:flex;flex-direction:column;top
 #console[open] {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 #console[open] summary {position:sticky;top:0;z-index:1;background:#202f47}
 #cards {max-height:none;overflow:visible}
+.bench-return {display:none}
 @media(max-width:700px), (max-height:480px) and (max-width:1000px) {
   aside {bottom:max(6px,env(safe-area-inset-bottom));border-radius:14px 14px 8px 8px}
-  aside:has(#console[open]) {z-index:4;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));background:#152238;overflow:hidden}
+  aside:has(#console[open]) {z-index:4;width:auto;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));background:#152238;overflow:hidden}
+  #console[open] summary {padding-inline-end:8px}
+  #console[open] summary::after {display:none}
+  #console[open] .bench-return {display:inline-grid;place-items:center;min-height:44px;margin-inline-start:auto;padding-inline:10px;background:#30415a;border-radius:6px;font-weight:650}
   body:has(#console[open]) header, .field:has(~ aside #console[open]) {visibility:hidden}
   #console summary {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:46px;padding:6px 32px 6px 12px;flex:none}
   #console summary::after {top:50%;transform:translateY(-50%)}
@@ -60,6 +64,14 @@ aside:has(#console[open]) {position:fixed;display:flex;flex-direction:column;top
   #console:not([open]) summary {gap:2px;padding:4px 22px 4px 8px}
   #console:not([open]) summary small {display:none}
   #console:not([open]) summary h2 {font-size:14px}
+  #console[open] summary small,aside .note {display:none}
+  #console[open] summary h2 {font-size:19px}
+  .bench-scroll {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center}
+  #shell-control {justify-content:start;padding-inline:12px}
+  #shell-control select {max-width:none}
+  #bench-empty,#cards {grid-column:1/-1}
+  .bench-group {grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+  .bench-group h3 {grid-column:1/-1}
   .show-tools {inset-inline-start:8px;bottom:6px;top:auto;max-width:calc(100% - 164px);gap:3px;padding:2px}
   #special-tools>span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
   #special-tools select,.show-tools button {min-height:40px;font-size:12px;padding:3px 6px}
