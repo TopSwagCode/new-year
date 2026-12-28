@@ -152,7 +152,7 @@ get('#finale').onclick = () => {
   if (c.game.launched < goal || show.running || c.finished) return
   holding = undefined; renderer.clear(); show.begin(c.site); lockDesk(true); save()
 }
-const small = matchMedia('(max-width: 700px)')
+const small = matchMedia('(max-width: 700px), (max-height: 480px) and (max-width: 1000px)')
 const header = get('header')
 new ResizeObserver(() => {
   document.documentElement.style.setProperty('--hud-height', `${header.offsetHeight}px`)
