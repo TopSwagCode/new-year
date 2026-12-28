@@ -4,7 +4,7 @@ Spend your first city token on London, Copenhagen, Paris, Rio de Janeiro, Rome, 
 
 ## Play
 
-On phones, tap **Upgrade bench** to open or close the bottom drawer. Discovered upgrades are grouped by category; select **Affordable only** to see purchases you can make now. See [ten future feature ideas](./FEATURE-IDEAS.md) for possible additions.
+On phones, tap **Upgrade bench** to fill the screen with the upgrade list, leaving a narrow margin. Tap the pinned heading again to return to launching. On larger screens the bench stays a narrow sidebar below **Highscores** and **Settings**. Discovered upgrades are grouped by category; select **Affordable only** to see purchases you can make now. See [ten future feature ideas](./FEATURE-IDEAS.md) for possible additions.
 
 Requires Node.js 22.18+ and npm. Run `npm ci` and `npm run dev`, then open the printed URL. `npm run build` produces a static site in `dist/`.
 

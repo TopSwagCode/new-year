@@ -8,10 +8,14 @@
 .price {text-align:end;overflow-wrap:anywhere}
 #ready-filter {display:flex;gap:8px;align-items:center;min-height:36px;padding-inline:12px;font-size:13px;cursor:pointer}
 #ready-filter input {accent-color:var(--gold)}
-#cards {overscroll-behavior:contain}
+aside:has(#console[open]) {position:fixed;display:flex;flex-direction:column;top:var(--hud-height,62px)}
+#console[open] {flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#console[open] summary {position:sticky;top:0;z-index:1;background:#202f47}
+#cards {max-height:none;overflow:visible}
 @media(max-width:700px) {
   aside {bottom:max(6px,env(safe-area-inset-bottom));border-radius:14px 14px 8px 8px}
-  .bench-scroll {max-height:calc(56dvh - 52px);overflow-y:auto;overscroll-behavior:contain}
+  aside:has(#console[open]) {z-index:4;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));background:#152238;overflow:hidden}
+  body:has(#console[open]) header, .field:has(~ aside #console[open]) {visibility:hidden}
   #console summary {display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-height:46px;padding:6px 32px 6px 12px;flex:none}
   #console summary::after {top:50%;transform:translateY(-50%)}
   #console summary h2 {margin:0}
@@ -24,7 +28,6 @@
   .stats {top:56px;max-width:calc(100% - 2 * var(--gap));gap:6px}
   .stats>div {min-width:0;overflow-wrap:anywhere}
   .stats strong {font-size:clamp(14px,4vw,20px)}
-  .field:has(~ aside details[open]) .show-tools {top:auto;bottom:calc(56dvh + 12px)}
   footer {bottom:54px}
   dialog {max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
 }

@@ -30,15 +30,26 @@ test('phone bench groups discoveries, filters purchases and centers upgrade artw
   for (const width of [320,375,430]) {
     await page.setViewportSize({width,height:568})
     const geometry=await page.evaluate(()=>{
-      const panel=document.querySelector('.bench-scroll'), aside=document.querySelector('aside').getBoundingClientRect()
+      const panel=document.querySelector('#console'), aside=document.querySelector('aside').getBoundingClientRect()
       const centers=[...document.querySelectorAll('.card:not([hidden]) .emblem')].map(el=>{
         const a=el.getBoundingClientRect(), b=el.firstElementChild.getBoundingClientRect()
         return Math.max(Math.abs((a.left+a.right-b.left-b.right)/2),Math.abs((a.top+a.bottom-b.top-b.bottom)/2))
       })
-      return {centers,width:panel.scrollWidth-panel.clientWidth,panelBottom:panel.getBoundingClientRect().bottom,drawerBottom:aside.bottom}
+      return {centers,width:panel.scrollWidth-panel.clientWidth,margins:[aside.top,aside.left,innerHeight-aside.bottom,innerWidth-aside.right]}
     })
     assert.ok(geometry.centers.every(delta=>delta<1))
     assert.ok(geometry.width<=1)
-    assert.ok(geometry.panelBottom<=geometry.drawerBottom+1,`${width}: ${JSON.stringify(geometry)}`)
+    assert.ok(geometry.margins.every(m=>m>=6 && m<=10),`${width}: ${JSON.stringify(geometry)}`)
+  }
+  await page.locator('#console').evaluate(el=>{el.scrollTop=el.scrollHeight})
+  await page.locator('#console summary').tap()
+  assert.equal(await page.locator('.sky').isVisible(),true)
+  for (const width of [900,1440,1920]) {
+    await page.setViewportSize({width,height:800})
+    await page.waitForFunction(()=>document.querySelector('#console').open)
+    const bench=await page.locator('aside').boundingBox(), buttons=await page.locator('.hud-actions').boundingBox()
+    assert.ok(Math.abs(bench.width-Math.max(240,Math.min(340,width*.23)))<=1)
+    const gap=bench.y-buttons.y-buttons.height
+    assert.ok(gap>=0 && gap<=16,`Desktop HUD gap: ${gap}px`)
   }
 })

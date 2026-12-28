@@ -153,6 +153,10 @@ get('#finale').onclick = () => {
   holding = undefined; renderer.clear(); show.begin(c.site); lockDesk(true); save()
 }
 const small = matchMedia('(max-width: 700px)')
+const header = get('header')
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--hud-height', `${header.offsetHeight}px`)
+}).observe(header)
 const adapt = () => { get<HTMLDetailsElement>('#console').open = !small.matches }
 small.addEventListener('change', adapt); adapt()
 function refresh() { translatePage(); hud.scene(); desk.refreshSettings(); note.textContent = greeting() }
