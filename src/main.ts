@@ -1,4 +1,5 @@
 import './style.css'
+import './bench.css'
 import { Campaign, saveKey } from './campaign.ts'
 import { Soundtrack, type TrackChoice } from './audio.ts'
 import { goal, offlineCap, upgrades } from './game.ts'
@@ -151,7 +152,11 @@ get('#finale').onclick = () => {
   if (c.game.launched < goal || show.running || c.finished) return
   holding = undefined; renderer.clear(); show.begin(c.site); lockDesk(true); save()
 }
-const small = matchMedia('(max-width: 700px)')
+const small = matchMedia('(max-width: 700px), (max-height: 480px) and (max-width: 1000px)')
+const header = get('header')
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--hud-height', `${header.offsetHeight}px`)
+}).observe(header)
 const adapt = () => { get<HTMLDetailsElement>('#console').open = !small.matches }
 small.addEventListener('change', adapt); adapt()
 function refresh() { translatePage(); hud.scene(); desk.refreshSettings(); note.textContent = greeting() }

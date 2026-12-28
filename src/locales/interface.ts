@@ -1,5 +1,8 @@
 // Columns: English, Danish, French, Brazilian Portuguese, Italian, Simplified Chinese, Japanese, Arabic.
 export const interfaceRows = `
+Rotate for a wider view|Drej for at se mere af himlen|Pivotez pour élargir la vue|Gire para ver mais do céu|Ruota per una vista più ampia|横屏可看见更宽的天空|横向きで空を広く表示|أدر الجهاز لرؤية أوسع
+Affordable only|Kun dem du har råd til|Achats possibles|Só o que posso comprar|Solo acquistabili|仅显示可购买项|購入可能のみ|المتاح للشراء فقط
+No upgrades affordable yet.|Du har ikke råd til flere opgraderinger endnu.|Pas encore assez de fonds pour ces améliorations.|Saldo insuficiente para as melhorias.|Fondi insufficienti per i potenziamenti.|资金暂不足以购买升级。|購入できる強化はまだありません。|لا تكفي الأموال لأي ترقية بعد.
 New Year · {city}|Nytår · {city}|Nouvel An · {city}|Ano-Novo · {city}|Capodanno · {city}|新年 · {city}|年越し · {city}|رأس السنة · {city}
 Display|Visning|Affichage|Tela|Schermo|显示|表示|العرض
 Show real New Year countdown|Vis nedtælling til det virkelige nytår|Afficher le compte à rebours du Nouvel An réel|Mostrar contagem regressiva para o Ano-Novo real|Mostra il conto alla rovescia per il vero Capodanno|显示现实中新年的倒计时|実際の年越しまでのカウントダウンを表示|عرض العد التنازلي لرأس السنة الفعلي

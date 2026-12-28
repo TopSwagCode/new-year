@@ -3,6 +3,7 @@ import { phases } from './cities.ts'
 import { patterns, patternName } from './patterns.ts'
 import type { Campaign } from './campaign.ts'
 import { cash, fmt, t } from './i18n.ts'
+import { upgradePaths } from './upgradeIcons.ts'
 
 export function get<T extends HTMLElement = HTMLElement>(selector: string) {
   const el = document.querySelector<T>(selector)
@@ -20,11 +21,19 @@ export function createHUD(c: Campaign, onBuy: (id: Upgrade) => void) {
   let specialKey = ''
   const styles = get<HTMLSelectElement>('#shell-style'), control = get('#shell-control')
   let styleKey = ''
+  const filter = get('#ready-filter'), onlyReady = get<HTMLInputElement>('#ready-only')
+  onlyReady.onchange = render
+  const groups = new Map<string,HTMLElement>()
+  for (const kind of ['Click','Automation','Visual']) {
+    const section=document.createElement('section'), heading=document.createElement('h3')
+    section.className='bench-group'; section.hidden=true
+    heading.dataset.i18n=kind; section.append(heading); cardsEl.append(section); groups.set(kind,section)
+  }
   const cards = (Object.keys(upgrades) as Upgrade[]).sort((a,b) => upgrades[a].unlock-upgrades[b].unlock || upgrades[a].price-upgrades[b].price).map(id => {
     const u = upgrades[id], button = document.createElement('button')
     button.className = 'card'; button.dataset.kind = u.category; button.hidden = true
-    button.innerHTML = `<span class="emblem" aria-hidden="true">${u.mark}</span><span class="card-body"><small class="type" data-i18n="${u.category}"></small><strong data-i18n="${u.name}"></strong><span data-i18n="${u.effect}"></span><span class="bonus"></span></span><span class="card-foot"><small class="level"></small><span class="price"></span></span>`
-    cardsEl.append(button)
+    button.innerHTML = `<span class="emblem" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="${upgradePaths[id]}"/></svg></span><span class="card-body"><small class="sr-only" data-i18n="${u.category}"></small><strong data-i18n="${u.name}"></strong><span data-i18n="${u.effect}"></span><span class="bonus"></span></span><span class="card-foot"><small class="level"></small><span class="price"></span></span>`
+    groups.get(u.category)!.append(button)
     button.onclick = () => onBuy(id)
     return { id, button, level: button.querySelector<HTMLElement>('.level')!, price: button.querySelector<HTMLElement>('.price')!, bonus: button.querySelector<HTMLElement>('.bonus')! }
   })
@@ -48,6 +57,7 @@ export function createHUD(c: Campaign, onBuy: (id: Upgrade) => void) {
     put(els.phase, t([...phases].reverse().find(([at]) => g.launched >= at)![1]).toUpperCase())
     els.hint.hidden = g.launched > 0; progress.value = Math.min(goal, g.launched)
     let visible = 0, affordable = 0
+    const shown = new Set<string>()
     for (const { id, button, level, price, bonus } of cards) {
       const u = upgrades[id]
       button.hidden = !g.hasDiscovered(id) || g.levels[id] >= u.max
@@ -58,9 +68,14 @@ export function createHUD(c: Campaign, onBuy: (id: Upgrade) => void) {
       put(level, `${fmt(g.levels[id])}/${fmt(u.max)}`)
       button.disabled = !g.canBuy(id)
       if (!button.disabled) affordable++
+      button.hidden = onlyReady.checked && button.disabled
+      if (!button.hidden) shown.add(u.category)
       put(price, t('Buy · {price}',{price:currency(g.cost(id))}))
     }
-    els.empty.hidden = visible > 0
+    for (const [kind,section] of groups) section.hidden = !shown.has(kind)
+    filter.hidden = !visible
+    els.empty.hidden = shown.size > 0
+    if (visible && !shown.size) put(els.empty,t('No upgrades affordable yet.'))
     ready.hidden = !affordable
     if (affordable) put(ready,t('{n} ready',{n:fmt(affordable)}))
     if (!visible) put(els.empty, t(cards.every(({id}) => g.levels[id] === upgrades[id].max) ? 'Fully upgraded' : 'Launch fireworks to discover upgrades.'))

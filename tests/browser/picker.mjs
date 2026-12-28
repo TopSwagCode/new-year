@@ -5,6 +5,37 @@ import { createServer } from 'vite'
 import { languages } from '../../src/i18n.ts'
 import { Campaign,saveKey } from '../../src/campaign.ts'
 
+test('Pixel-sized picker keeps confirmation on screen on first launch and when travelling',async t=>{
+  const server=await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'})
+  await server.listen();t.after(()=>server.close())
+  const browser=await chromium.launch(process.env.CHROME_CHANNEL ? {channel:process.env.CHROME_CHANNEL} : {})
+  t.after(()=>browser.close())
+  const page=await browser.newPage({isMobile:true,hasTouch:true,deviceScaleFactor:3,viewport:{width:412,height:820}})
+  await page.goto(server.resolvedUrls.local[0])
+  const bounds=()=>page.evaluate(()=>{
+    const picker=document.querySelector('#picker'), cards=document.querySelector('#city-choices')
+    const btn=document.querySelector('#start-city').getBoundingClientRect()
+    const last=cards.lastElementChild.getBoundingClientRect()
+    return {fits:picker.scrollWidth<=picker.clientWidth+1 && picker.scrollHeight<=picker.clientHeight+1,
+      inView:btn.bottom<=visualViewport.height && btn.top>=0, lastVisible:last.bottom<=cards.getBoundingClientRect().bottom+1}
+  })
+  assert.deepEqual(await bounds(),{fits:true,inView:true,lastVisible:true})
+  await page.locator('#start-city').tap()
+  await page.locator('#settings').tap()
+  await page.locator('#switch-city').tap()
+  await page.locator('[data-city="paris"]').tap()
+  assert.ok(await page.locator('#travel-track').isVisible())
+  for (const [width,height] of [[412,760],[915,412],[820,330]]) {
+    await page.setViewportSize({width,height})
+    const layout=await bounds()
+    assert.ok(layout.fits && layout.inView,`${width}x${height}: ${JSON.stringify(layout)}`)
+    await page.locator('[data-city="dubai"]').tap()
+    await page.locator('[data-city="london"]').tap()
+    await page.locator('#start-city').tap({trial:true})
+    await page.locator('[data-city="paris"]').tap()
+  }
+})
+
 test('start any skyline, resume safely, and change language independently of city', { timeout: 90000 }, async t => {
   const server = await createServer({server:{host:'127.0.0.1',port:0},logLevel:'error'})
   await server.listen(); t.after(() => server.close())

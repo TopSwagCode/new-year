@@ -4,6 +4,12 @@ Spend your first city token on London, Copenhagen, Paris, Rio de Janeiro, Rome, 
 
 ## Play
 
+On phones, tap **Upgrade bench** to fill the screen with the upgrade list, leaving a narrow margin. In landscape, cards sit side by side when there is room. Tap **Back to show** in the pinned heading to return to launching. On larger screens the bench stays a narrow sidebar below **Highscores** and **Settings**. Discovered upgrades are grouped by category; select **Affordable only** to see purchases you can make now. See [ten future feature ideas](./FEATURE-IDEAS.md) for possible additions.
+
+Portrait play is supported. A phone icon suggests rotating for a wider view and stays still if reduced motion is enabled. Short landscape screens use a compact HUD and keep the upgrade bench closed by default to leave the sky clear.
+
+In the phone city picker, scroll the city cards if needed; the travel controls stay beneath the list.
+
 Requires Node.js 22.18+ and npm. Run `npm ci` and `npm run dev`, then open the printed URL. `npm run build` produces a static site in `dist/`.
 
 For GitHub Pages, run `npm run build:pages` and commit the generated `docs/` directory along with the source. Set the Pages publishing source to **Deploy from a branch → master → /docs**.

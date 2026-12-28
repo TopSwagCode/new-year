@@ -20,7 +20,7 @@
       </div>
       <button class="sky" aria-label="Launch fireworks over London">
         <canvas aria-hidden="true"></canvas>
-        <span class="location"><small id="site"></small><em id="city"></em></span>
+        <span class="location"><small id="site"></small><em id="city"></em><span class="rotate-tip"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><span data-i18n>Rotate for a wider view</span></span></span>
         <span class="hint" id="hint" data-i18n>Click the sky to launch your first rocket</span>
         <span id="toast" hidden role="status"></span>
         <span id="countdown" hidden aria-live="polite"></span>
@@ -30,10 +30,11 @@
     </section>
     <aside>
       <details id="console" open>
-        <summary><small data-i18n>OPERATOR CONSOLE</small><h2 data-i18n>Upgrade bench</h2><span id="bench-ready" hidden></span></summary>
-        <p id="bench-empty" data-i18n>Launch fireworks to discover upgrades.</p>
+        <summary><small data-i18n>OPERATOR CONSOLE</small><h2 data-i18n>Upgrade bench</h2><span id="bench-ready" hidden></span><span class="bench-return" data-i18n>Back to show</span></summary>
+        <div class="bench-scroll"><p id="bench-empty" data-i18n>Launch fireworks to discover upgrades.</p>
         <label id="shell-control" hidden><span data-i18n>Launch style</span> <select id="shell-style"></select></label>
-        <div id="cards"></div>
+        <label id="ready-filter" hidden><input type="checkbox" id="ready-only"><span data-i18n>Affordable only</span></label>
+        <div id="cards"></div></div>
       </details>
       <p class="note" role="status">London is looking up. Make it count.</p>
     </aside>
