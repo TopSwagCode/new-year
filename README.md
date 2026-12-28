@@ -8,6 +8,8 @@ On phones, tap **Upgrade bench** to fill the screen with the upgrade list, leavi
 
 Portrait play is supported. A phone icon suggests rotating for a wider view and stays still if reduced motion is enabled. Short landscape screens use a compact HUD and keep the upgrade bench closed by default to leave the sky clear.
 
+In the phone city picker, scroll the city cards if needed; the travel controls stay beneath the list.
+
 Requires Node.js 22.18+ and npm. Run `npm ci` and `npm run dev`, then open the printed URL. `npm run build` produces a static site in `dist/`.
 
 For GitHub Pages, run `npm run build:pages` and commit the generated `docs/` directory along with the source. Set the Pages publishing source to **Deploy from a branch → master → /docs**.

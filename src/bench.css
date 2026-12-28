@@ -76,3 +76,21 @@ aside:has(#console[open]) {position:fixed;display:flex;flex-direction:column;top
   .hud-actions button {min-width:44px}
   #shell-control {font-size:12px}
 }
+
+@media (max-width:700px), (max-height:480px) and (max-width:1000px) {
+  #picker[open] {
+    display:flex;flex-direction:column;gap:8px;
+    width:calc(100% - 16px);max-width:none;
+    max-height:calc(100dvh - max(8px,env(safe-area-inset-top)) - max(8px,env(safe-area-inset-bottom)));
+    padding:12px;overflow:auto
+  }
+  #picker .tour-heading,#picker .tour-ticket,#travel-music {flex:none}
+  #picker .tour-ticket {padding-top:6px}
+  #picker #city-choices {min-height:52px;overflow-y:auto;overscroll-behavior:contain;margin:0;gap:6px}
+  #city-choices button {margin:0;min-width:0;padding:6px;display:grid;align-content:end;grid-template-columns:18px minmax(0,1fr);column-gap:5px}
+  #city-choices .flag {position:static;grid-column:1;align-self:center;width:18px}
+  #city-choices strong {grid-column:2;overflow-wrap:anywhere;font-size:16px}
+  #city-choices button small {grid-column:1/-1;line-height:1.25}
+  #city-choices button[aria-pressed=true]::after {display:none}
+  #picker .music-control,#picker .tour-ticket>div {min-width:0}
+}
